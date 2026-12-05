@@ -22,8 +22,8 @@ que necesites. Nada sale de tu dispositivo.
 > **Para imprimir:** elige "tamaño real" o "100 %" en el diálogo de impresión,
 > no "ajustar a página". Si no, la copia no tendrá la medida correcta.
 
-La medida de la cédula colombiana está por confirmar con regla. Por ahora se usa
-el formato ID-1 (85,6 × 54 mm), configurable.
+La cédula colombiana digital usa el formato ID-1 (85,6 × 54 mm), medida
+confirmada. Es configurable.
 
 ## Privacidad
 
