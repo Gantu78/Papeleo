@@ -1,0 +1,12 @@
+[
+  { "id": "a4", "nombre": "A4", "medida": { "ancho": 210, "alto": 297 } },
+  { "id": "carta", "nombre": "Carta", "medida": { "ancho": 215.9, "alto": 279.4 } },
+  { "id": "oficio", "nombre": "Oficio / Legal", "medida": { "ancho": 215.9, "alto": 355.6 } },
+  { "id": "folio", "nombre": "Folio (oficio corto)", "medida": { "ancho": 215.9, "alto": 330.2 } },
+  { "id": "media-carta", "nombre": "Media carta", "medida": { "ancho": 139.7, "alto": 215.9 } },
+  { "id": "ejecutivo", "nombre": "Ejecutivo", "medida": { "ancho": 184.2, "alto": 266.7 } },
+  { "id": "a3", "nombre": "A3", "medida": { "ancho": 297, "alto": 420 } },
+  { "id": "a5", "nombre": "A5", "medida": { "ancho": 148, "alto": 210 } },
+  { "id": "a6", "nombre": "A6", "medida": { "ancho": 105, "alto": 148 } },
+  { "id": "b5", "nombre": "B5", "medida": { "ancho": 176, "alto": 250 } }
+]
