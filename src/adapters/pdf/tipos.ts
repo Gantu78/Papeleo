@@ -5,23 +5,9 @@
  * izquierda de la hoja (como la geometría de la disposición en src/core). El
  * adaptador las convierte a puntos PDF, cuyo origen está abajo a la izquierda.
  */
-import type { MedidaMm } from '../../core/types'
+import type { MedidaMm, RectanguloMm, SegmentoMm } from '../../core/types'
 
-/** Rectángulo en mm, origen arriba a la izquierda de la hoja. */
-export interface RectanguloMm {
-  x: number
-  y: number
-  ancho: number
-  alto: number
-}
-
-/** Segmento de recta en mm, origen arriba a la izquierda de la hoja. */
-export interface SegmentoMm {
-  x1: number
-  y1: number
-  x2: number
-  y2: number
-}
+export type { RectanguloMm, SegmentoMm } from '../../core/types'
 
 export type TipoImagen = 'image/jpeg' | 'image/png'
 
