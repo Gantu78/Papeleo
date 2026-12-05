@@ -1,8 +1,35 @@
 /*
- * Tokens de la estética de fotocopiadora (prototipo aprobado del panel).
- * Sin fuentes externas: se usan fuentes del sistema hasta autoalojar las propias.
+ * Tokens de la estética de fotocopiadora (prototipo aprobado del panel, ADR 0009).
+ * Las fuentes van empaquetadas en ./fuentes (licencia SIL OFL 1.1): nada se
+ * descarga de otros dominios. Solo el subconjunto latino (cubre á, é, ñ, ¿, ¡).
  */
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fuentes/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fuentes/ibm-plex-mono-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fuentes/vt323-latin-400-normal.woff2') format('woff2');
+}
+
 :root {
+  /* Carcasa y superficies */
   --fondo: #1b1a18;
   --carcasa-claro: #e2dccd;
   --carcasa-oscuro: #cfc7b4;
@@ -11,24 +38,78 @@
   --tinta: #2c2a26;
   --tinta-suave: #4a463e;
   --placa: #2a2926;
+  --placa-borde: #4a4843;
   --placa-texto: #efe8d6;
   --placa-etiqueta: #a8a08c;
+  --marco-lcd: #3a3833;
+
+  /* Pantalla LCD (verde) */
   --lcd-claro: #a9bb86;
   --lcd-oscuro: #97ab73;
   --lcd-tinta: #1f2d12;
+  --lcd-hoja: #c3d3a2;
+
+  /* Teclas */
   --tecla-claro: #f2ede1;
   --tecla-oscuro: #d6cfbe;
+  --tecla-hundida-claro: #e0d9c9;
+  --tecla-hundida-oscuro: #cdc5b2;
   --tecla-sombra: #8f8672;
+  --tecla-fondo: linear-gradient(var(--tecla-claro), var(--tecla-oscuro));
+  --tecla-relieve: 0 3px 0 var(--tecla-sombra), inset 0 1px 0 #fff;
+  --tecla-hundida-fondo: linear-gradient(var(--tecla-hundida-oscuro), var(--tecla-hundida-claro));
+  --tecla-hundida-relieve: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  --segmento-activo: #efe8d6;
+  --segmento-inactivo: #cfc7b4;
+
+  /* LEDs y display ámbar */
   --led-ambar: #ff9a1f;
   --led-ambar-apagado: #6b4a26;
   --led-verde: #6fdc52;
+  --led-verde-apagado: #2f4a27;
+  --led-rojo: #ff4a3a;
+  --led-rojo-apagado: #5a2520;
+  --display-tinta: #ff9a1f;
+  --display-fantasma: rgba(255, 154, 31, 0.1);
+
+  /* Botones de acción */
   --copiar-claro: #4f9a47;
   --copiar-oscuro: #3a7a34;
   --copiar-sombra: #24501f;
+  --copiar-brillo: #7cc471;
+  --copiar-texto: #f3fbe9;
   --borrar-claro: #c8463a;
   --borrar-oscuro: #a3342a;
-  --foco: #ff9a1f;
-  --fuente-panel: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --borrar-sombra: #6d221b;
+  --borrar-texto: #ffffff;
+
+  /*
+   * Foco: contorno oscuro sobre la carcasa clara (8,6:1) y ámbar sobre las
+   * superficies oscuras (6,9:1). El ámbar sobre beige solo da 1,5:1.
+   */
+  --foco: #2a2926;
+  --foco-sobre-oscuro: #ff9a1f;
+  --foco-grosor: 3px;
+  --foco-separacion: 2px;
+
+  /* Tipografía */
+  --fuente-panel:
+    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --fuente-lcd: 'VT323', 'IBM Plex Mono', ui-monospace, monospace;
+  --texto-etiqueta: 0.6875rem; /* 11 px: rótulos serigrafiados */
+  --texto-tecla: 0.6875rem;
+  --texto-lcd: 1.125rem;
+  --texto-display: 2.875rem;
+  --texto-accion: 1.375rem;
+
+  /* Medidas */
   --radio-carcasa: 28px;
+  --radio-placa: 8px;
   --radio-tecla: 7px;
+  --radio-accion: 12px;
+  --radio-lcd: 5px;
+  --tactil-minimo: 44px; /* WCAG 2.5.5 y guías de iOS/Android */
+  --led-tamano: 7px;
+  --recorrido-tecla: 2px; /* cuánto baja una tecla al pulsarla */
+  --transicion-tecla: 60ms ease-out;
 }
