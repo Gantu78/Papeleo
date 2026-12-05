@@ -24,11 +24,11 @@ describe('catálogos', () => {
     }
   })
 
-  it('las cédulas colombianas siguen marcadas como por confirmar', () => {
+  it('la cédula digital está confirmada en 85,6 × 54 mm; la amarilla sigue por medir', () => {
     const lista: TipoDocumento[] = documentos
-    const cedulas = lista.filter((d) => d.id.startsWith('cedula-co'))
-    expect(cedulas.length).toBeGreaterThan(0)
-    expect(cedulas.every((d) => !d.confirmado)).toBe(true)
+    const digital = lista.find((d) => d.id === 'cedula-co-digital')
+    expect(digital).toMatchObject({ medida: { ancho: 85.6, alto: 54 }, confirmado: true })
+    expect(lista.find((d) => d.id === 'cedula-co-amarilla')?.confirmado).toBe(false)
   })
 })
 

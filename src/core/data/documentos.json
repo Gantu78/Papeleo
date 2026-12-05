@@ -3,7 +3,7 @@
     "id": "cedula-co-digital",
     "nombre": "Cédula de ciudadanía digital (Colombia)",
     "medida": { "ancho": 85.6, "alto": 54 },
-    "confirmado": false
+    "confirmado": true
   },
   {
     "id": "cedula-co-amarilla",

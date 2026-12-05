@@ -10,8 +10,8 @@ import type { MedidaMm, Papel, TipoDocumento } from './types'
 export const PAPEL_POR_DEFECTO = 'carta'
 
 /**
- * Documento por defecto: cédula digital colombiana. Su medida (ID-1, 85,6 × 54 mm)
- * está por confirmar con regla (ADR 0004).
+ * Documento por defecto: cédula digital colombiana, ID-1 de 85,6 × 54 mm
+ * (confirmada el 2026-12-05, ADR 0004).
  */
 export const DOCUMENTO_POR_DEFECTO = 'cedula-co-digital'
 

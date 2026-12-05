@@ -46,9 +46,9 @@ Comlink, scanic, @cantoo/pdf-lib. Ver [ADR 0002](docs/adr/0002-stack-tecnico.md)
     Tokens en `src/ui/styles/`.
 12. **Licencias compatibles con MIT** para cualquier dependencia.
 
-La medida de la cédula colombiana está **por confirmar con regla**. Hoy es
-configurable con valor por defecto ID-1 (85,6 × 54 mm). No la cambies sin una
-medición documentada.
+La cédula colombiana digital mide **85,6 × 54 mm (ID-1), confirmado** el
+2026-12-05. La cédula amarilla con hologramas sigue por medir. La medida es
+configurable; no la cambies sin una medición documentada.
 
 ## Mapa del repositorio
 
