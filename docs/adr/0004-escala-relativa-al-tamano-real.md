@@ -27,6 +27,8 @@ medir lo mismo que la real, con ±1 mm de tolerancia.
 - **Cédula colombiana: medida por confirmar con regla.** Por defecto se usa ID-1
   (85,6 × 54 mm), configurable. Hay datos contradictorios (85 × 54 medido a ojo;
   88 × 55 según Wikipedia). La cédula amarilla con hologramas está por medir.
+  - _Actualización 2026-12-05:_ el mantenedor confirmó 85,6 × 54 mm para la cédula
+    digital. La amarilla sigue por medir.
 - Las conversiones mm ↔ puntos ↔ píxeles están en `src/core/` y tienen pruebas
   unitarias. El PDF se genera en puntos (1 pt = 25,4 / 72 mm).
 - Si el documento escalado no cabe en la hoja, la app avisa ("no cabe").
