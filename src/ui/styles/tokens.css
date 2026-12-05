@@ -1,0 +1,34 @@
+/*
+ * Tokens de la estética de fotocopiadora (prototipo aprobado del panel).
+ * Sin fuentes externas: se usan fuentes del sistema hasta autoalojar las propias.
+ */
+:root {
+  --fondo: #1b1a18;
+  --carcasa-claro: #e2dccd;
+  --carcasa-oscuro: #cfc7b4;
+  --carcasa-brillo: #f4efe3;
+  --carcasa-sombra: #a99f8a;
+  --tinta: #2c2a26;
+  --tinta-suave: #4a463e;
+  --placa: #2a2926;
+  --placa-texto: #efe8d6;
+  --placa-etiqueta: #a8a08c;
+  --lcd-claro: #a9bb86;
+  --lcd-oscuro: #97ab73;
+  --lcd-tinta: #1f2d12;
+  --tecla-claro: #f2ede1;
+  --tecla-oscuro: #d6cfbe;
+  --tecla-sombra: #8f8672;
+  --led-ambar: #ff9a1f;
+  --led-ambar-apagado: #6b4a26;
+  --led-verde: #6fdc52;
+  --copiar-claro: #4f9a47;
+  --copiar-oscuro: #3a7a34;
+  --copiar-sombra: #24501f;
+  --borrar-claro: #c8463a;
+  --borrar-oscuro: #a3342a;
+  --foco: #ff9a1f;
+  --fuente-panel: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --radio-carcasa: 28px;
+  --radio-tecla: 7px;
+}

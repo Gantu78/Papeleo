@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cedula-co-digital",
+    "nombre": "Cédula de ciudadanía digital (Colombia)",
+    "medida": { "ancho": 85.6, "alto": 54 },
+    "confirmado": false
+  },
+  {
+    "id": "cedula-co-amarilla",
+    "nombre": "Cédula amarilla con hologramas (Colombia)",
+    "medida": { "ancho": 85.6, "alto": 54 },
+    "confirmado": false
+  },
+  {
+    "id": "id-1",
+    "nombre": "Carné estándar ID-1 (licencia, tarjeta, DNI, INE…)",
+    "medida": { "ancho": 85.6, "alto": 54 },
+    "confirmado": true
+  },
+  {
+    "id": "id-2",
+    "nombre": "Tarjeta ID-2 (documentos antiguos)",
+    "medida": { "ancho": 105, "alto": 74 },
+    "confirmado": true
+  },
+  {
+    "id": "pasaporte-id-3",
+    "nombre": "Pasaporte, página de datos (ID-3)",
+    "medida": { "ancho": 125, "alto": 88 },
+    "confirmado": true
+  }
+]
