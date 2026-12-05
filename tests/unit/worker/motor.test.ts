@@ -31,6 +31,15 @@ describe('Motor con scanic (detector clásico, lienzo en software)', () => {
     d.esquinas.forEach((p, i) => expect(distancia(p, documento[i]!)).toBeLessThan(12))
   })
 
+  it('detecta en un cuadro pequeño de la cámara y no guarda nada', async () => {
+    const m = motorCon()
+    const chico = documento.map((p) => ({ x: p.x / 4, y: p.y / 4 })) as typeof documento
+    const d = await m.detectarPixeles(fotoConDocumento(320, 240, chico))
+    expect(d.automatica).toBe(true)
+    d.esquinas.forEach((p, i) => expect(distancia(p, chico[i]!)).toBeLessThan(6))
+    expect(m.memoria().imagenes).toBe(0)
+  })
+
   it('si no hay documento, propone un recuadro para ajustar a mano', async () => {
     const m = motorCon()
     const { id } = m.cargarPixeles(uniforme(640, 480, [128, 128, 128]))

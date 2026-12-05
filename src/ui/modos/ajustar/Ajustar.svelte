@@ -31,7 +31,7 @@
     transformacionSvg,
     type Rotacion,
   } from './geometria'
-  import { textosAjustar as t } from './textos'
+  import { es } from '../../../i18n/es'
   import type {
     Cara,
     CarasCapturadas,
@@ -39,6 +39,8 @@
     ImagenAjuste,
     ResultadoAjuste,
   } from './tipos'
+
+  const t = es.ajustar
 
   interface Props {
     /** Foto a ajustar. null muestra un aviso para volver a capturar. */

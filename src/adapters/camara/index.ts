@@ -1,13 +1,40 @@
 /**
- * Cámara en vivo con `getUserMedia`, con respaldos para equipos de gama baja.
+ * Adaptador de cámara en vivo con `getUserMedia`, con respaldos para equipos
+ * de gama baja.
  *
- * Nota de capas: es código de navegador y debería vivir en
- * `src/adapters/camara/`. Está aquí porque este trabajo solo puede tocar
- * `src/ui/modos/`; la integración puede moverlo sin cambiar la interfaz
- * `Camara` (tipos.ts).
+ * Cumple la interfaz `Camara` de la pantalla Capturar
+ * (src/ui/modos/capturar/tipos.ts) de forma estructural: la UI no importa
+ * adaptadores (ADR 0012), así que la app se lo pasa por props.
  */
-import { tamanoCuadro } from './analisis'
-import type { Camara, CuadroVideo, ErrorCamara } from './tipos'
+
+/** Cuadro reducido del video en RGBA (misma forma que `Pixeles` del motor). */
+export interface CuadroVideo {
+  ancho: number
+  alto: number
+  datos: Uint8ClampedArray
+}
+
+export interface Camara {
+  disponible(): boolean
+  abrir(video: HTMLVideoElement): Promise<void>
+  tomarFoto(video: HTMLVideoElement): Promise<Blob>
+  leerCuadro(video: HTMLVideoElement, maxLado: number): CuadroVideo | null
+  cerrar(): void
+}
+
+/** Lado mayor por defecto del cuadro que se analiza en vivo. */
+export const LADO_CUADRO = 320
+
+/** Tamaño del cuadro reducido que conserva la proporción del video. */
+export function tamanoCuadro(
+  ancho: number,
+  alto: number,
+  maxLado = LADO_CUADRO,
+): { ancho: number; alto: number } {
+  if (ancho <= 0 || alto <= 0) return { ancho: 0, alto: 0 }
+  const f = Math.min(1, maxLado / Math.max(ancho, alto))
+  return { ancho: Math.max(1, Math.round(ancho * f)), alto: Math.max(1, Math.round(alto * f)) }
+}
 
 /** Resolución pedida al flujo de video. La foto puede salir mayor con ImageCapture. */
 const RESTRICCIONES: MediaStreamConstraints = {
@@ -86,29 +113,6 @@ export function crearCamaraNavegador(): Camara {
     },
 
     cerrar,
-  }
-}
-
-/** Traduce el error de `getUserMedia` a un motivo que la pantalla sabe explicar. */
-export function clasificarErrorCamara(e: unknown): ErrorCamara {
-  const nombre = (e as { name?: string } | null)?.name
-  switch (nombre) {
-    case 'NotAllowedError':
-    case 'SecurityError':
-    case 'PermissionDeniedError':
-      return 'denegada'
-    case 'NotFoundError':
-    case 'OverconstrainedError':
-    case 'DevicesNotFoundError':
-      return 'sin-camara'
-    case 'NotReadableError':
-    case 'AbortError':
-    case 'TrackStartError':
-      return 'ocupada'
-    case 'TypeError':
-      return 'no-soportada'
-    default:
-      return 'desconocido'
   }
 }
 

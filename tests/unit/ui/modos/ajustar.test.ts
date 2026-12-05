@@ -3,7 +3,9 @@ import { flushSync } from 'svelte'
 import { describe, expect, it, vi } from 'vitest'
 import type { Esquinas } from '../../../../src/core/types'
 import Ajustar from '../../../../src/ui/modos/ajustar/Ajustar.svelte'
-import { textosAjustar as t } from '../../../../src/ui/modos/ajustar/textos'
+import { es } from '../../../../src/i18n/es'
+
+const t = es.ajustar
 import type { ResultadoAjuste } from '../../../../src/ui/modos/ajustar/tipos'
 import { montar, pulsar } from '../montar'
 

@@ -3,7 +3,9 @@ import { flushSync } from 'svelte'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Esquinas, TipoDocumento } from '../../../../src/core/types'
 import Capturar from '../../../../src/ui/modos/capturar/Capturar.svelte'
-import { textosCapturar as t } from '../../../../src/ui/modos/capturar/textos'
+import { es } from '../../../../src/i18n/es'
+
+const t = es.capturar
 import type { Camara, Captura, CuadroVideo } from '../../../../src/ui/modos/capturar/tipos'
 import { montar, pulsar } from '../montar'
 
