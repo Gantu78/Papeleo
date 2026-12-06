@@ -44,6 +44,16 @@
 
   const sesion = new Sesion()
 
+  /** Panel de escritorio: debe coincidir con la consulta @media del estilo de abajo. */
+  const CONSULTA_ESCRITORIO = '(min-width: 960px)'
+  let escritorio = $state(window.matchMedia(CONSULTA_ESCRITORIO).matches)
+  $effect(() => {
+    const consulta = window.matchMedia(CONSULTA_ESCRITORIO)
+    const alCambiar = () => (escritorio = consulta.matches)
+    consulta.addEventListener('change', alCambiar)
+    return () => consulta.removeEventListener('change', alCambiar)
+  })
+
   let modo = $state<Modo>('capturar')
   let caraCaptura = $state<Cara>('frente')
   let caraAjuste = $state<Cara>('frente')
@@ -90,7 +100,7 @@
   const opcionesModo = $derived<OpcionBandeja<Modo>[]>(
     MODOS.map((m) => ({
       valor: m,
-      etiqueta: t.nombresModo[m],
+      etiqueta: escritorio ? t.nombresModoLargos[m] : t.nombresModo[m],
       etiquetaAccesible: t.nombresModoAccesibles[m],
       deshabilitada: !disponible[m],
     })),
@@ -725,5 +735,89 @@
     text-align: center;
     font-size: var(--texto-etiqueta);
     color: var(--tinta-suave);
+  }
+
+  /*
+   * Escritorio (prototipo "Papeleo PC"): el mismo aparato, más ancho. Las teclas
+   * de modo van en una fila; la LCD crece a la izquierda y los controles del
+   * modo quedan en una columna a la derecha. En el móvil nada cambia.
+   */
+  @media (min-width: 960px) {
+    .carcasa {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 24px;
+      gap: 16px;
+    }
+
+    .placa {
+      padding: 12px 18px;
+      gap: 6px 18px;
+    }
+
+    h1 {
+      font-size: 28px;
+      letter-spacing: 6px;
+    }
+
+    .modelo,
+    .estado {
+      font-size: 12px;
+    }
+
+    .estado {
+      order: 0;
+      flex-basis: auto;
+      margin-left: auto;
+    }
+
+    .borrar {
+      margin-left: 0;
+    }
+
+    .modos :global(.opcion) {
+      min-height: 48px;
+    }
+
+    /*
+     * Cada pantalla de modo empieza con su PantallaLCD y sigue con sus controles.
+     * La LCD ocupa todas las filas de la columna izquierda; la fila 1fr del final
+     * absorbe la altura que sobre, así los controles no se separan.
+     */
+    .modo {
+      /* Alto de la vista de cada modo: llena la pantalla sin pasar de 680 px. */
+      --alto-vista: clamp(18rem, calc(100vh - 24rem), 680px);
+    }
+
+    .modo > :global(*) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 25rem;
+      grid-template-rows: repeat(15, auto) 1fr;
+      column-gap: 20px;
+      row-gap: 0;
+      align-items: start;
+    }
+
+    .modo > :global(*) > :global(*) {
+      grid-column: 2;
+    }
+
+    .modo > :global(*) > :global(:nth-child(n + 3)) {
+      margin-top: 0.625rem;
+    }
+
+    .modo > :global(*) > :global(.marco:first-child) {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      align-self: stretch;
+    }
+  }
+
+  @supports (height: 1dvh) {
+    @media (min-width: 960px) {
+      .modo {
+        --alto-vista: clamp(18rem, calc(100dvh - 24rem), 680px);
+      }
+    }
   }
 </style>

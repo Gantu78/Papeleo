@@ -425,7 +425,7 @@
   .visor {
     position: relative;
     width: 100%;
-    height: min(42vh, 330px);
+    height: var(--alto-vista, min(42vh, 330px));
     overflow: hidden;
     border-radius: 3px;
     background: #7f9461;
@@ -433,7 +433,7 @@
 
   @supports (height: 1dvh) {
     .visor {
-      height: min(42dvh, 330px);
+      height: var(--alto-vista, min(42dvh, 330px));
     }
   }
 

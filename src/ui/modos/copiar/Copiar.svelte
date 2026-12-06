@@ -193,7 +193,7 @@
   }
 
   .vista {
-    height: 15.5rem;
+    height: var(--alto-vista, 15.5rem);
     display: flex;
     align-items: center;
     justify-content: center;

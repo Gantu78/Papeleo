@@ -14,6 +14,14 @@ export const es = {
       maquetar: 'MAQUET.',
       copiar: 'COPIAR',
     },
+    /** En pantallas anchas (escritorio) caben los nombres completos. */
+    nombresModoLargos: {
+      capturar: 'CAPTURAR',
+      ajustar: 'AJUSTAR',
+      mejorar: 'MEJORAR',
+      maquetar: 'MAQUETAR',
+      copiar: 'COPIAR',
+    },
     nombresModoAccesibles: {
       capturar: 'Capturar',
       ajustar: 'Ajustar bordes',

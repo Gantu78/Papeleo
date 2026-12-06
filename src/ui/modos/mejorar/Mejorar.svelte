@@ -270,7 +270,7 @@
     gap: 0.625rem;
     width: 100%;
     /* Alto fijo: la vista no salta al llegar la imagen. */
-    height: clamp(9rem, 30dvh, 16rem);
+    height: var(--alto-vista, clamp(9rem, 30dvh, 16rem));
   }
 
   .sin-imagen {
