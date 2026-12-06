@@ -7,13 +7,15 @@
   trabaja, la app pasa `ocupado`; si falla, `error`.
 -->
 <script lang="ts">
-  import { textosCopiar as t } from '../../../i18n/copiar'
+  import { es } from '../../../i18n/es'
   import Boton from '../../components/Boton.svelte'
   import PantallaLCD from '../../components/PantallaLCD.svelte'
   import type { VistaHoja as TipoVistaHoja } from '../maquetar/tipos'
   import VistaHoja from '../maquetar/VistaHoja.svelte'
   import { formatoPeso } from './hojas'
   import type { AccionCopiar, ResumenCopia } from './tipos'
+
+  const t = es.copiar
 
   interface Props {
     /** Hojas a mostrar, en orden (al menos una). */

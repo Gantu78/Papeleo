@@ -9,7 +9,7 @@
 -->
 <script lang="ts">
   import type { Disposicion, Papel, TipoDocumento } from '../../../core/types'
-  import { textosMaquetar as t } from '../../../i18n/maquetar'
+  import { es } from '../../../i18n/es'
   import Bandeja from '../../components/Bandeja.svelte'
   import Boton from '../../components/Boton.svelte'
   import Display from '../../components/Display.svelte'
@@ -42,6 +42,8 @@
     VistaHoja as TipoVistaHoja,
   } from './tipos'
   import VistaHoja from './VistaHoja.svelte'
+
+  const t = es.maquetar
 
   interface Props {
     /** Catálogo de papeles (listarPapeles()). */

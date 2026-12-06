@@ -56,7 +56,7 @@ configurable; no la cambies sin una medición documentada.
 | -------------------- | ----------------------------------------------------------------- |
 | `src/core/`          | Dominio puro: unidades, papeles, documentos, disposición; sin DOM |
 | `src/core/data/`     | `papeles.json`, `documentos.json`                                 |
-| `src/adapters/`      | scanic, pdf-lib, cámara, compartir                                |
+| `src/adapters/`      | scanic, pdf-lib, cámara, compartir, hoja a JPEG                   |
 | `src/worker/`        | Procesamiento de imagen vía Comlink                               |
 | `src/app/`           | Estado del trabajo y casos de uso con runes                       |
 | `src/ui/components/` | Boton, PantallaLCD, Display, Interruptor, Led, Bandeja            |

@@ -34,7 +34,7 @@
     crearColaVistas,
     vincularDesde,
   } from './logica'
-  import { textosMejorar as t } from './textos'
+  import { es } from '../../../i18n/es'
   import type {
     AjustesMejora,
     AjustesPorCara,
@@ -44,6 +44,8 @@
     ImagenesPorCara,
   } from './tipos'
   import { CARAS } from './tipos'
+
+  const t = es.mejorar
 
   interface Props {
     /** Ids en el motor de las caras recortadas. Una cara sin id no aparece. */

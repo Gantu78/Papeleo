@@ -23,14 +23,14 @@
   import {
     DETECCIONES_ESTABLES,
     esImagen,
+    clasificarErrorCamara,
     esquinasParecidas,
     LADO_CUADRO,
     luminanciaMedia,
     puntosPoligono,
     UMBRAL_POCA_LUZ,
   } from './analisis'
-  import { clasificarErrorCamara, crearCamaraNavegador } from './camara'
-  import { carasAccesibles, textosCapturar as t } from './textos'
+  import { es } from '../../../i18n/es'
   import type {
     Camara,
     Captura,
@@ -41,6 +41,9 @@
     ModoCaptura,
     OrigenCaptura,
   } from './tipos'
+
+  const t = es.capturar
+  const carasAccesibles = t.carasAccesibles
 
   interface Props {
     modo?: ModoCaptura
@@ -54,6 +57,7 @@
     carasCapturadas?: CarasCapturadas
     /** Páginas ya capturadas (modo documento). */
     paginas?: number
+    /** Cámara en vivo (la app pasa el adaptador de src/adapters/camara). Sin ella, solo FOTO del sistema. */
     camara?: Camara
     detectarEnVivo?: DetectarEnVivo
     /** Milisegundos entre análisis del video. */
@@ -70,7 +74,7 @@
     documentos = [],
     carasCapturadas = { frente: false, reverso: false },
     paginas = 0,
-    camara = crearCamaraNavegador(),
+    camara,
     detectarEnVivo,
     intervalo = 450,
     ocupado = false,
@@ -130,7 +134,7 @@
 
   async function encender() {
     if (!video || !vivo) return
-    if (!camara.disponible()) {
+    if (!camara?.disponible()) {
       estadoCamara = 'error'
       errorCamara = 'no-soportada'
       return
@@ -151,7 +155,7 @@
 
   function apagar() {
     clearTimeout(temporizador)
-    camara.cerrar()
+    camara?.cerrar()
     estadoCamara = 'apagada'
     deteccion = null
     estables = 0
@@ -167,7 +171,7 @@
     if (!video || analizando || estadoCamara !== 'lista') return programar()
     analizando = true
     try {
-      const c = camara.leerCuadro(video, LADO_CUADRO)
+      const c = camara?.leerCuadro(video, LADO_CUADRO)
       if (!c) return
       cuadro = { ancho: c.ancho, alto: c.alto }
       luz = luminanciaMedia(c.datos)
@@ -212,7 +216,7 @@
 
   async function alFoto() {
     if (ocupado || tomando) return
-    if (estadoCamara !== 'lista' || !video) {
+    if (estadoCamara !== 'lista' || !video || !camara) {
       entradaSistema?.click()
       return
     }

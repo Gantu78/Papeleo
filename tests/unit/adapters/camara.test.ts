@@ -1,9 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import {
-  clasificarErrorCamara,
-  crearCamaraNavegador,
-} from '../../../../src/ui/modos/capturar/camara'
+import { crearCamaraNavegador } from '../../../src/adapters/camara'
+import { clasificarErrorCamara } from '../../../src/ui/modos/capturar/analisis'
 
 const error = (name: string) => Object.assign(new Error(name), { name })
 

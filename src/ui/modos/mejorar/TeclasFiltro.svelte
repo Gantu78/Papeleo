@@ -5,7 +5,9 @@
 <script lang="ts">
   import type { Filtro } from '../../../core/types'
   import { FILTROS } from './logica'
-  import { textosMejorar as t } from './textos'
+  import { es } from '../../../i18n/es'
+
+  const t = es.mejorar
 
   interface Props {
     valor: Filtro

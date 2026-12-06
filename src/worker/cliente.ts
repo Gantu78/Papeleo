@@ -26,6 +26,11 @@ import { ultimoGana } from './ultimoGana'
 export interface MotorImagen {
   cargar(archivo: Blob): Promise<ImagenCargada>
   detectar(id: string): Promise<Deteccion>
+  /**
+   * Detección sobre un cuadro de la cámara en vivo (unos 320 px). Si llega
+   * otro cuadro antes de terminar, este devuelve null.
+   */
+  detectarEnVivo(cuadro: Pixeles): Promise<Deteccion | null>
   recortar(id: string, esquinas: Esquinas, opciones?: OpcionesRecorte): Promise<ImagenRecortada>
   /** Vista previa. Si se pide otra antes de terminar, esta devuelve null. */
   vistaPrevia(id: string, ajustes?: AjustesFiltro, maxLado?: number): Promise<Pixeles | null>
@@ -47,6 +52,12 @@ export function crearMotorImagen(): MotorImagen {
     remoto.vistaPrevia(id, ajustes, maxLado ?? LADO_VISTA_PREVIA),
   )
 
+  const detectarEnVivo = ultimoGana((cuadro: Pixeles) => {
+    // Copia: el cuadro de la interfaz puede seguir en uso y el búfer se transfiere.
+    const copia = { ancho: cuadro.ancho, alto: cuadro.alto, datos: cuadro.datos.slice() }
+    return remoto.detectarPixeles(Comlink.transfer(copia, [copia.datos.buffer]))
+  })
+
   return {
     async cargar(archivo) {
       if ((await capacidades).lienzoEnWorker) return remoto.cargarArchivo(archivo, LADO_TRABAJO)
@@ -54,6 +65,7 @@ export function crearMotorImagen(): MotorImagen {
       return remoto.cargarPixeles(Comlink.transfer(p, [p.datos.buffer]), LADO_TRABAJO)
     },
     detectar: (id) => remoto.detectar(id),
+    detectarEnVivo,
     recortar: (id, esquinas, opciones) => remoto.recortar(id, esquinas, opciones),
     vistaPrevia,
     async exportar(id, ajustes, calidad = 0.9) {

@@ -4,7 +4,9 @@
 -->
 <script lang="ts">
   import type { ImagenVista } from './tipos'
-  import { textosMejorar as t } from './textos'
+  import { es } from '../../../i18n/es'
+
+  const t = es.mejorar
 
   interface Props {
     /** Rótulo corto (FRENTE, REVERSO). */

@@ -5,8 +5,8 @@ import {
   esquinasParecidas,
   luminanciaMedia,
   puntosPoligono,
-  tamanoCuadro,
 } from '../../../../src/ui/modos/capturar/analisis'
+import { tamanoCuadro } from '../../../../src/adapters/camara'
 
 const cuadrado = (d = 0): Esquinas => [
   { x: 10 + d, y: 10 },

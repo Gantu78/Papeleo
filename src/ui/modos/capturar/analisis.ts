@@ -1,5 +1,6 @@
 /** Cálculos puros de la vista en vivo de Capturar (sin DOM). */
 import type { Esquinas } from '../../../core/types'
+import type { ErrorCamara } from './tipos'
 
 /** Lado mayor del cuadro que se analiza en vivo: barato hasta en gama baja. */
 export const LADO_CUADRO = 320
@@ -9,17 +10,6 @@ export const UMBRAL_POCA_LUZ = 60
 
 /** Detecciones seguidas y parecidas para decir DOCUMENTO DETECTADO. */
 export const DETECCIONES_ESTABLES = 2
-
-/** Tamaño del cuadro reducido que conserva la proporción del video. */
-export function tamanoCuadro(
-  ancho: number,
-  alto: number,
-  maxLado = LADO_CUADRO,
-): { ancho: number; alto: number } {
-  if (ancho <= 0 || alto <= 0) return { ancho: 0, alto: 0 }
-  const f = Math.min(1, maxLado / Math.max(ancho, alto))
-  return { ancho: Math.max(1, Math.round(ancho * f)), alto: Math.max(1, Math.round(alto * f)) }
-}
 
 /**
  * Luminancia media aproximada (Rec. 601) de un búfer RGBA, mirando un píxel
@@ -59,4 +49,27 @@ export function puntosPoligono(esquinas: Esquinas): string {
 export function esImagen(archivo: { type: string; name?: string }): boolean {
   if (archivo.type) return archivo.type.startsWith('image/')
   return /\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(archivo.name ?? '')
+}
+
+/** Traduce el error de `getUserMedia` a un motivo que la pantalla sabe explicar. */
+export function clasificarErrorCamara(e: unknown): ErrorCamara {
+  const nombre = (e as { name?: string } | null)?.name
+  switch (nombre) {
+    case 'NotAllowedError':
+    case 'SecurityError':
+    case 'PermissionDeniedError':
+      return 'denegada'
+    case 'NotFoundError':
+    case 'OverconstrainedError':
+    case 'DevicesNotFoundError':
+      return 'sin-camara'
+    case 'NotReadableError':
+    case 'AbortError':
+    case 'TrackStartError':
+      return 'ocupada'
+    case 'TypeError':
+      return 'no-soportada'
+    default:
+      return 'desconocido'
+  }
 }

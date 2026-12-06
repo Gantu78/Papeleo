@@ -102,6 +102,20 @@ export class Motor {
     return { esquinas, automatica: r.valida, confianza: r.confianza }
   }
 
+  /**
+   * Detección para la vista en vivo de la cámara: carga un cuadro pequeño,
+   * busca los bordes y lo libera enseguida. Las esquinas vuelven en
+   * coordenadas del cuadro.
+   */
+  async detectarPixeles(pixeles: Pixeles): Promise<Deteccion> {
+    const { id } = this.cargarPixeles(pixeles, Math.max(pixeles.ancho, pixeles.alto))
+    try {
+      return await this.detectar(id)
+    } finally {
+      this.liberar(id)
+    }
+  }
+
   /** Endereza el documento según las esquinas (de la detección o puestas a mano). */
   recortar(id: string, esquinas: Esquinas, opciones: OpcionesRecorte = {}): ImagenRecortada {
     const { pixeles } = this.entrada(id)
