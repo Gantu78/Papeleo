@@ -419,7 +419,7 @@
 
   .escenario {
     /* Alto máximo de la foto: cabe con las teclas en un teléfono de 640 px. */
-    --alto-max: min(46vh, 440px);
+    --alto-max: var(--alto-vista, min(46vh, 440px));
     position: relative;
     width: min(100%, calc(var(--alto-max) * var(--proporcion)));
     aspect-ratio: var(--proporcion);
@@ -432,7 +432,7 @@
 
   @supports (height: 1dvh) {
     .escenario {
-      --alto-max: min(46dvh, 440px);
+      --alto-max: var(--alto-vista, min(46dvh, 440px));
     }
   }
 
