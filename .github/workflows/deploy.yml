@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   deploy:
-    name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+    name: deploy
     if: >-
       vars.DEPLOY_ENABLED == 'true' &&
       (github.event_name != 'pull_request' ||
