@@ -1,6 +1,6 @@
 # 0011. Despliegue en Cloudflare Pages
 
-- **Estado:** Propuesta (pendiente de confirmación)
+- **Estado:** Aceptada (confirmada el 2026-12-06)
 - **Fecha:** 2026-12-05
 
 ## Contexto
@@ -18,7 +18,8 @@ externas).
 - Desplegar con **GitHub Actions** usando `wrangler` al hacer merge en `main`
   (`.github/workflows/deploy.yml`, inactivo hasta definir `DEPLOY_ENABLED`).
   Los pasos de configuración están en [`docs/despliegue.md`](../despliegue.md).
-  Más adelante se pueden añadir vistas previas por PR.
+  Cada PR desde una rama del repositorio tiene su vista previa en
+  `<rama>.papeleo.pages.dev`.
 - Encabezados en `public/_headers`: `Content-Security-Policy` con
   `connect-src 'self'`, sin orígenes externos.
 - **Alternativa soportada:** GitHub Pages, también gratuita, si Cloudflare no se
