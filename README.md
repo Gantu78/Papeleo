@@ -5,7 +5,7 @@ por ambos lados y obtén un PDF listo para imprimir, al tamaño real o a la esca
 que necesites. Nada sale de tu dispositivo.
 
 **Estado:** en desarrollo (v0.1).
-**URL prevista:** <https://papeleo.pages.dev> (aún no desplegado).
+**URL prevista:** <https://papeleo.pages.dev>.
 
 ## Qué hace (v0.1)
 
