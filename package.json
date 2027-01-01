@@ -40,7 +40,7 @@
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
     "comlink": "^4.4.2",
-    "scanic": "^1.8.0"
+    "scanic": "^2.0.0"
   },
   "description": "Escáner de documentos web, libre y privado: todo se procesa en tu dispositivo.",
   "license": "MIT",
